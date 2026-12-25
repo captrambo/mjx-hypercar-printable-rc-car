@@ -1,0 +1,7 @@
+# Build output from the CAD tool
+*.mesh.txt
+*.png
+*.result.txt
+*.stress.txt
+artifact-type/
+.env

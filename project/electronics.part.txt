@@ -1,0 +1,21 @@
+partdown 3
+part "ESC 60A (MJX)" {
+  material "ABS"
+  color "#b7282e"
+  bought
+  designation "MJX 60A brushless ESC with fan"
+  mass 70 g
+
+  // rough: ESC case about 36 x 40 x 28 mm with a 30 mm fan on top
+  sketch case_plan on xy(21 mm) {
+    case = rect(36 mm, 40 mm, center: [30 mm, -56 mm], corner: 2 mm)
+  }
+  case = extrude(case_plan, 28 mm)
+  sketch fan_plan on case.end {
+    fan = rect(30 mm, 30 mm, center: [30 mm, -56 mm], corner: 2 mm)
+  }
+  fan = extrude(fan_plan, 8 mm)
+  color fan "#26292d"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

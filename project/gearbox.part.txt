@@ -1,0 +1,59 @@
+partdown 3
+part "Gearbox bulkhead" {
+  material "PA6-CF" (density: 1200 kg/m3)
+  color "#8d949b"
+  made by print(walls: 4, infill: 40)
+  or made by print, material "PETG"
+
+  param wall = 5 mm in 3..8 mm "Side wall thickness"
+
+  // Main housing sits on the tub floor and carries the diff
+  sketch body_plan on xy(21 mm) {
+    outline = rect(60 mm, 48 mm, corner: 5 mm)
+  }
+  body = extrude(body_plan, 51 mm)
+
+  // rough: cavity sized round the MJX diff case, about 34 mm across and 40 mm with its pinion; check against the real one
+  sketch cavity_plan on body.end {
+    pocket = rect(60 mm - 2 * wall, 42 mm, corner: 3 mm)
+  }
+  cavity = cut(cavity_plan, depth: 46 mm)
+
+  // Output bores for the diff outdrives, both sides
+  outputs = hole(body.right, at: [0, 52.5 mm], d: 16 mm)
+  // Input bore for the centre driveshaft
+  input = hole(body.back, at: [0, 50 mm], d: 12 mm)
+
+  // Slot from the top down to the input bore, so the diff's input pinion drops in with the diff
+  sketch drop_slot_plan on body.end {
+    slot = rect(10 mm, 6 mm, center: [0, 22 mm])
+  }
+  drop_slot = cut(drop_slot_plan, depth: 18 mm)
+
+  // Hinge lugs for the lower and upper wishbones, front and back
+  sketch lug_plan on xz(16 mm) {
+    lower = rect(14 mm, 16 mm, center: [35 mm, 32 mm], corner: 3 mm)
+    upper = rect(14 mm, 12 mm, center: [35 mm, 70 mm], corner: 3 mm)
+    both = lower + upper + mirror(lower + upper, across: y)
+  }
+  front_lugs = extrude(lug_plan, 8 mm)
+  back_lugs = mirror(front_lugs, across: xz)
+
+  // M3 hinge pins run through both lugs
+  frame lower_pin_r = place(origin: [36 mm, -30 mm, 32 mm], z: [0, -1, 0])
+  lower_pin_hole_r = hole(lower_pin_r, at: [0, 0], d: 3.2 mm)
+  frame lower_pin_l = place(origin: [-36 mm, -30 mm, 32 mm], z: [0, -1, 0])
+  lower_pin_hole_l = hole(lower_pin_l, at: [0, 0], d: 3.2 mm)
+  frame upper_pin_r = place(origin: [35 mm, -30 mm, 70 mm], z: [0, -1, 0])
+  upper_pin_hole_r = hole(upper_pin_r, at: [0, 0], d: 3.2 mm)
+  frame upper_pin_l = place(origin: [-35 mm, -30 mm, 70 mm], z: [0, -1, 0])
+  upper_pin_hole_l = hole(upper_pin_l, at: [0, 0], d: 3.2 mm)
+
+  // Tapped holes for the tub screws from below
+  floor_screws = hole(body.start, at: grid(center: [0, 0], count: [2, 2], step: [44 mm, 30 mm]), thread: "M3", depth: 4.5 mm)
+  // Tapped holes for the shock tower foot on top
+  top_screws = hole(body.end, at: [[-27.5 mm, -12 mm], [27.5 mm, -12 mm], [-27.5 mm, 12 mm], [27.5 mm, 12 mm]], thread: "M3", depth: 8 mm)
+
+  frame print_bed = place(body.start, at: [0, 0])
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

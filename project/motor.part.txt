@@ -1,0 +1,20 @@
+partdown 3
+part "Brushless motor 3660 (MJX)" {
+  material "1018 steel"
+  color "#26292d"
+  bought
+  designation "MJX 3660 brushless motor with 15T pinion"
+  mass 220 g
+
+  // rough: 36 mm can, 60 mm long, 5 mm shaft
+  can = tube(along: [[32.4 mm, 5 mm, 50 mm], [32.4 mm, 63 mm, 50 mm]], d: 36 mm)
+  endbell = tube(along: [[32.4 mm, 63 mm, 50 mm], [32.4 mm, 65 mm, 50 mm]], d: 30 mm)
+  shaft = tube(along: [[32.4 mm, 65 mm, 50 mm], [32.4 mm, 70 mm, 50 mm]], d: 5 mm)
+  sketch pinion_plan on xz(-70 mm) {
+    pinion = move(gear(15, module: 0.8 mm), by: [32.4 mm, 50 mm]) - circle(d: 3 mm, center: [32.4 mm, 50 mm])
+  }
+  pinion = extrude(pinion_plan, 6 mm, down: true)
+  color endbell "#c23b2b"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

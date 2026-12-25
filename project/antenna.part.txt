@@ -1,0 +1,13 @@
+partdown 3
+part "VTX antenna" {
+  material "ABS"
+  color "#1d1f22"
+  bought
+  designation "SMA video antenna, 5.8 GHz, with U.FL to SMA pigtail"
+  mass 10 g
+
+  // rough: SMA antenna about 80 mm long, in the pod's tube, leaning back 25 degrees
+  antenna = tube(along: [[24 mm, 159 mm + 30 mm * sin(25 deg), 117 mm + 30 mm * cos(25 deg)], [24 mm, 159 mm + 110 mm * sin(25 deg), 117 mm + 110 mm * cos(25 deg)]], d: 9 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

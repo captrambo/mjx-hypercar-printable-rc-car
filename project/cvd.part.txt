@@ -1,0 +1,13 @@
+partdown 3
+part "CVD driveshaft (MJX)" {
+  material "1018 steel"
+  color "#6c7178"
+  bought
+  designation "MJX Hyper Go 1/12 front/rear CVD, inner shaft"
+
+  // rough: plunging shaft from the diff outdrive to the joint at the kingpin
+  outdrive = tube(along: [[20 mm, 0, 52.5 mm], [34 mm, 0, 52.5 mm]], d: 12 mm)
+  shaft = tube(along: [[34 mm, 0, 52.5 mm], [90.2 mm, 0, 52.5 mm]], d: 5 mm)
+
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

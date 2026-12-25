@@ -1,0 +1,46 @@
+partdown 3
+part "Centre shaft cover, front" {
+  material "PA6-CF" (density: 1200 kg/m3)
+  color "#8d949b"
+  made by print(walls: 3, infill: 30)
+  or made by print, material "PETG"
+
+  // why: the user asked for a cover over the spinning centre shaft, a raised battery wall and a covered lead channel
+  // why: the servo mount sits 5 mm right of the shaft, so the tunnel is kept within that
+  param gap = 0.85 mm in 0.8..3 mm "Clearance round the shaft"
+  param wall_t = 1.6 mm in 1.2..3 mm "Wall thickness"
+  param wall_top = 60 mm "Battery wall top height"
+  let shaft_z = 50 mm
+  let inner = 2.5 mm + gap
+  let roof_z = shaft_z + 2.5 mm + 3.5 mm
+  let y0 = -98 mm
+  let y1 = 63 mm
+
+  // Tunnel over the shaft, standing on the tub floor, from the front gearbox to the motor mount
+  sketch tunnel_plan on xz(-y0) {
+    walls = rect(2 * (inner + wall_t), roof_z + wall_t - 21 mm, center: [0, (21 mm + roof_z + wall_t) / 2]) - rect(2 * inner, roof_z - 21 mm, center: [0, (21 mm + roof_z) / 2 - 0.5 mm])
+  }
+  tunnel = extrude(tunnel_plan, y1 - y0, down: true)
+
+  // Battery side stands taller, so the pack and its strap stay off the shaft
+  sketch wall_plan on xz(-y0) {
+    battery_wall = rect(wall_t, wall_top - roof_z, center: [-inner - wall_t / 2, (wall_top + roof_z) / 2])
+  }
+  battery_wall = extrude(wall_plan, y1 - y0, down: true)
+
+  // Lead channel: a covered duct over the tunnel, just behind the battery's front end,, so the battery leads reach the ESC without touching the shaft
+  sketch duct_plan on yz(-inner - wall_t) {
+    duct = rect(14 mm, 10 mm, center: [-69 mm, roof_z + wall_t + 4.5 mm], corner: 2 mm) - rect(10 mm, 6 mm, center: [-69 mm, roof_z + wall_t + 4.5 mm])
+  }
+  duct = extrude(duct_plan, 14.5 mm)
+
+  // Feet screw to the tub floor on the open side
+  sketch feet_plan on xy(21 mm) {
+    feet = repeat(rect(6 mm, 8 mm, corner: 1 mm), at: [[inner + wall_t + 2.5 mm, -70 mm], [inner + wall_t + 2.5 mm, -20 mm], [inner + wall_t + 2.5 mm, 30 mm]])
+  }
+  feet = extrude(feet_plan, 3 mm)
+  feet_screws = hole(feet.end, at: [[8.25 mm, -70 mm], [8.25 mm, -20 mm], [8.25 mm, 30 mm]], d: 3.2 mm)
+
+  frame print_bed = place(origin: [inner + wall_t, 0, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

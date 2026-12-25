@@ -1,0 +1,15 @@
+partdown 3
+part "Walksnail VTX" {
+  material "6061-T6"
+  color "#3a3d42"
+  bought
+  designation "Walksnail Avatar video transmitter, 30.5 mm mount"
+  mass 30 g
+
+  // rough: VTX about 36 x 36 x 12 mm on the rear pod's stand-offs
+  sketch plan on xy(123 mm) {
+    body = rect(36 mm, 36 mm, center: [0, 120 mm], corner: 3 mm)
+  }
+  body = extrude(plan, 12 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

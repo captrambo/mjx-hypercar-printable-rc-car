@@ -1,0 +1,16 @@
+partdown 3
+part "Receiver" {
+  material "ABS"
+  color "#3a3d42"
+  bought
+  designation "ELRS receiver (or the MJX receiver)"
+  mass 10 g
+
+  // rough: receiver case 30 x 20 x 12 mm
+  sketch plan on xy(21 mm) {
+    case = rect(30 mm, 20 mm, center: [33 mm, -20 mm], corner: 2 mm)
+  }
+  case = extrude(plan, 12 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

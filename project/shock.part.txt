@@ -1,0 +1,22 @@
+partdown 3
+part "Shock absorber (MJX)" {
+  material "6061-T6"
+  color "#2f6fd6"
+  bought
+  designation "MJX Hyper Go 1/12 oil shock, about 68 mm eye to eye"
+  mass 22 g
+
+  // rough: donor shock, eye-to-eye about 68 mm; measure the real one
+  lower_eye = tube(along: [[80 mm, -12 mm, 41 mm], [80 mm, -20 mm, 41 mm]], d: 8 mm)
+  upper_eye = tube(along: [[60 mm, -12 mm, 106 mm], [60 mm, -20 mm, 106 mm]], d: 8 mm)
+  shaft = tube(along: [[79.12 mm, -16.0 mm, 43.87 mm], [70.59 mm, -16.0 mm, 71.58 mm]], d: 4 mm)
+  body = tube(along: [[71.77 mm, -16.0 mm, 67.76 mm], [62.35 mm, -16.0 mm, 98.35 mm]], d: 14 mm)
+  cap = tube(along: [[62.65 mm, -16.0 mm, 97.39 mm], [60.59 mm, -16.0 mm, 104.08 mm]], d: 7 mm)
+  lower_perch = tube(along: [[77.35 mm, -16.0 mm, 49.6 mm], [76.47 mm, -16.0 mm, 52.47 mm]], d: 19 mm)
+  upper_perch = tube(along: [[71.77 mm, -16.0 mm, 67.76 mm], [70.88 mm, -16.0 mm, 70.63 mm]], d: 19 mm)
+  spring = tube(along: helix(d: 17 mm, pitch: 3 mm, turns: 5.6, about: place(origin: [76.62 mm, -16.0 mm, 51.99 mm], z: [-0.2941, 0, 0.9558], x: [0, 1, 0])), d: 1.4 mm)
+  color spring "#c9cdd2"
+  color shaft "#c9cdd2"
+
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

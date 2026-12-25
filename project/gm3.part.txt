@@ -1,0 +1,34 @@
+partdown 3
+part "Walksnail GM3 gimbal with camera" {
+  material "6061-T6"
+  color "#2b2e33"
+  bought
+  designation "Walksnail GM3 gimbal with Avatar camera"
+  mass 45 g
+
+  // rough: stand-in for the GM3 envelope, about 34 mm wide and 45 mm tall; check its real size
+  sketch base_plan on xy(137 mm) {
+    base = rect(30 mm, 30 mm, center: [0, -156 mm], corner: 4 mm)
+  }
+  base = extrude(base_plan, 4 mm)
+  yaw_motor = tube(along: [[0, -156 mm, 141 mm], [0, -156 mm, 151 mm]], d: 26 mm)
+  sketch yoke_plan on xy(151 mm) {
+    yoke = rect(36 mm, 10 mm, center: [0, -156 mm], corner: 2 mm) - rect(28 mm, 12 mm, center: [0, -156 mm])
+    bridge = rect(36 mm, 10 mm, center: [0, -156 mm], corner: 2 mm)
+  }
+  yoke_base = extrude(yoke_plan, 3 mm)
+  sketch arms_plan on xy(154 mm) {
+    arms = rect(3 mm, 10 mm, center: [-16.5 mm, -156 mm]) + rect(3 mm, 10 mm, center: [16.5 mm, -156 mm])
+  }
+  arms = extrude(arms_plan, 22 mm)
+  pitch_axle = tube(along: [[-16 mm, -156 mm, 168 mm], [16 mm, -156 mm, 168 mm]], d: 5 mm)
+  pitch_motor = tube(along: [[17.5 mm, -156 mm, 168 mm], [23.5 mm, -156 mm, 168 mm]], d: 18 mm)
+  sketch cam_plan on xy(158 mm) {
+    camera = rect(19 mm, 19 mm, center: [0, -157 mm], corner: 2 mm)
+  }
+  camera = extrude(cam_plan, 19 mm)
+  lens = tube(along: [[0, -165 mm, 167.5 mm], [0, -173 mm, 167.5 mm]], d: 14 mm)
+  color lens "#111316"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

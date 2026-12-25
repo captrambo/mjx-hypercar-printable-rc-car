@@ -1,0 +1,19 @@
+partdown 3
+part "Centre driveshaft and spur (MJX)" {
+  material "1018 steel"
+  color "#6c7178"
+  bought
+  designation "MJX Hyper Go 1/12 centre shaft with 66T spur"
+
+  // rough: centre shaft runs gearbox to gearbox along the car's centre line
+  shaft = tube(along: [[0, -106 mm, 50 mm], [0, 111 mm, 50 mm]], d: 5 mm)
+  front_yoke = tube(along: [[0, -106 mm, 50 mm], [0, -99 mm, 50 mm]], d: 10 mm)
+  rear_yoke = tube(along: [[0, 104 mm, 50 mm], [0, 111 mm, 50 mm]], d: 10 mm)
+  sketch spur_plan on xz(-70 mm) {
+    spur = move(gear(66, module: 0.8 mm), by: [0, 50 mm]) - circle(d: 5 mm, center: [0, 50 mm])
+  }
+  spur = extrude(spur_plan, 6 mm, down: true)
+  color spur "#e6e6e6"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "3S LiPo battery" {
+  material "LiPo pack" (density: 2000 kg/m3)
+  color "#2a2c30"
+  bought
+  designation "3S 11.1 V 5000 mAh hard-case LiPo, about 139 x 47 x 30 mm"
+  mass 330 g
+
+  // rough: typical 3S 5000 mAh hard case; the bay takes 25 to 38 mm tall packs
+  sketch plan on xy(21 mm) {
+    pack = rect(47 mm, 139 mm, center: [-30.5 mm, -10 mm], corner: 3 mm)
+  }
+  pack = extrude(plan, 30 mm)
+  top_edges = chamfer(edges(pack.end, pack.sides), 1.5 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

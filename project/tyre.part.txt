@@ -1,0 +1,29 @@
+partdown 3
+part "Tyre (MJX)" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1d1f22"
+  bought
+  designation "MJX Hyper Go 1/12 tyre"
+
+  // rough: donor tyre about 105 mm across and 45 mm wide
+  sketch tyre_section on xz {
+    carcass = rect(45 mm, 16.5 mm, center: [128 mm, 52.5 mm + 44.25 mm], corner: 5 mm)
+  }
+  tyre = revolve(tyre_section, axis: x, at: 52.5 mm)
+
+  // Block tread: staggered shoulder lugs and a centre row
+  sketch outer_lugs on yz(150.6 mm) {
+    lugs = move(spin(rect(9 mm, 7 mm, center: [0, 51.5 mm]), count: 16), by: [0, 52.5 mm])
+  }
+  outer_tread = cut(outer_lugs, depth: 14 mm)
+  sketch inner_lugs on yz(119.4 mm) {
+    lugs = move(spin(rect(9 mm, 7 mm, center: [0, 51.5 mm]), count: 16), by: [0, 52.5 mm])
+  }
+  inner_tread = cut(inner_lugs, depth: 14 mm)
+  sketch centre_lugs on yz(136.4 mm) {
+    lugs = move(turn(spin(rect(7 mm, 4 mm, center: [0, 52 mm]), count: 16), 11.25 deg), by: [0, 52.5 mm])
+  }
+  centre_tread = cut(centre_lugs, depth: 16.8 mm)
+
+  frame axle = place(origin: [128 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

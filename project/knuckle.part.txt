@@ -1,0 +1,41 @@
+partdown 3
+part "Knuckle" {
+  material "PA6-CF" (density: 1200 kg/m3)
+  color "#8d949b"
+  made by print(walls: 5, infill: 80)
+  or made by print, material "PETG"
+
+  
+  // Upright between the two wishbone bosses
+  sketch upright_plan on xy(41 mm) {
+    upright = rect(12 mm, 18 mm, center: [97 mm, 0], corner: 3 mm)
+  }
+  upright = extrude(upright_plan, 24 mm)
+
+  // Bearing boss for the wheel axle
+  sketch spindle_plan on yz(100 mm) {
+    spindle = circle(d: 17 mm, center: [0, 52.5 mm])
+  }
+  spindle = extrude(spindle_plan, 11 mm)
+
+  // Arm takes the steering tie rod at the front, or the fixed toe link at the rear
+  sketch tab_plan on xy(48 mm) {
+    tab = rect(8 mm, 5 mm, center: [96 mm, 10 mm], corner: 1 mm)
+  }
+  tab = extrude(tab_plan, 30 mm)
+  sketch steer_plan on xy(74 mm) {
+    reach = slot(from: [96 mm, 10 mm], to: [86 mm, 22 mm], width: 8 mm)
+  }
+  steer_arm = extrude(steer_plan, 4 mm)
+
+  // CVD stub axle passes through
+  bore = cut(along: [[88 mm, 0, 52.5 mm], [114 mm, 0, 52.5 mm]], d: 12 mm)
+  // Short kingpins top and bottom leave the axle bore clear
+  kingpin_top = hole(upright.end, at: [96 mm, 0], thread: "M3", depth: 5 mm)
+  kingpin_bottom = hole(upright.start, at: [96 mm, 0, 41 mm], thread: "M3", depth: 5 mm)
+
+  frame print_bed = place(upright.start, at: [97 mm, 0])
+  frame kingpin = place(origin: [96 mm, 0, 52.5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame spindle_axis = place(origin: [128 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Top brace" {
+  material "PA6-CF" (density: 1200 kg/m3)
+  color "#8d949b"
+  made by print(walls: 4, infill: 40)
+  or made by print, material "PETG"
+
+  // why: ties the two shock towers together over the battery; the rear FPV pod's front leg screws to it
+  sketch bar_plan on xy(90 mm) {
+    bar = rect(14 mm, 313 mm, center: [0, 2.5 mm], corner: 2 mm)
+    windows = repeat(slot(from: [0, -12 mm], to: [0, 12 mm], width: 6 mm), at: [[0, -125 mm], [0, -90 mm], [0, -55 mm], [0, -20 mm], [0, 70 mm], [0, 105 mm], [0, 140 mm]])
+    outline = bar - windows
+  }
+  bar = extrude(bar_plan, 6 mm)
+
+  // End blocks bolt to each tower
+  sketch end_plan on xy(80 mm) {
+    front_block = rect(14 mm, 7 mm, center: [0, -150.5 mm], corner: 1 mm)
+    rear_block = rect(14 mm, 7 mm, center: [0, 155.5 mm], corner: 1 mm)
+  }
+  ends = extrude(end_plan, 10.5 mm)
+  front_hole = cut(along: [[0, -156 mm, 86 mm], [0, -145 mm, 86 mm]], d: 3.2 mm)
+  rear_hole = cut(along: [[0, 150 mm, 86 mm], [0, 161 mm, 86 mm]], d: 3.2 mm)
+  pod_hole = hole(bar.end, at: [0, 122.5 mm], d: 3.4 mm)
+
+  frame print_bed = place(bar.start, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

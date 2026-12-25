@@ -1,0 +1,21 @@
+partdown 3
+part "Rear toe link post" {
+  material "PA6-CF" (density: 1200 kg/m3)
+  color "#8d949b"
+  made by print(walls: 4, infill: 60)
+  or made by print, material "PETG"
+
+  // why: the rear knuckles turn on kingpins like the front ones, so fixed toe links hold them straight
+  sketch base_plan on xy(76 mm) {
+    bar = rect(76 mm, 7 mm, center: [0, 12 mm], corner: 2 mm)
+  }
+  base = extrude(base_plan, 4 mm)
+  sketch stud_plan on base.end {
+    studs = circle(d: 4 mm, center: [34 mm, 12 mm]) + circle(d: 4 mm, center: [-34 mm, 12 mm])
+  }
+  studs = extrude(stud_plan, 9 mm)
+  // Shares the two inner tower-foot screws
+  post_screws = hole(base.end, at: [[-27.5 mm, 12 mm], [27.5 mm, 12 mm]], d: 3.2 mm)
+  frame print_bed = place(base.start, at: [0, -12 mm])
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

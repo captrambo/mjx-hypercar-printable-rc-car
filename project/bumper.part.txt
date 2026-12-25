@@ -1,0 +1,27 @@
+partdown 3
+part "Front bumper" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#3c4046"
+  made by print(walls: 4, infill: 25)
+  or made by print, material "PETG"
+
+  // why: soft TPU bumper takes front hits before the gearbox does
+  sketch nose_plan on xy(14 mm) {
+    nose = polygon([[-48 mm, -160 mm], [48 mm, -160 mm], [42 mm, -179 mm], [-42 mm, -179 mm]], corner: 7 mm)
+  }
+  nose = extrude(nose_plan, 26 mm)
+  sketch hollow_plan on nose.end {
+    pocket = polygon([[-40 mm, -163 mm], [40 mm, -163 mm], [36 mm, -175 mm], [-36 mm, -175 mm]], corner: 4 mm)
+  }
+  hollow = cut(hollow_plan, depth: 20 mm)
+  // Tab slides under the tub floor and screws up into it
+  sketch tab_plan on xy(14 mm) {
+    tab = rect(50 mm, 15 mm, center: [0, -153 mm], corner: 3 mm)
+  }
+  tab = extrude(tab_plan, 4 mm)
+  tab_screws = hole(tab.end, at: [[-15 mm, -153 mm], [15 mm, -153 mm]], d: 3.2 mm, counterbore_d: 6 mm, counterbore_depth: 1.5 mm)
+  nose_round = fillet(edges(nose.end, nose.sides), 3 mm)
+
+  frame print_bed = place(nose.start, at: [0, 165 mm])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

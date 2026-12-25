@@ -1,0 +1,33 @@
+partdown 3
+part "Upper wishbone" {
+  material "PA6-CF" (density: 1200 kg/m3)
+  color "#8d949b"
+  made by print(walls: 4, infill: 60)
+  or made by print, material "PETG"
+
+  // Hinge tube between the upper gearbox lugs
+  sketch pivot_plan on xz(-15.5 mm) {
+    tube = circle(d: 8 mm, center: [35 mm, 70 mm])
+  }
+  pivot = extrude(pivot_plan, 31 mm)
+
+  // Arm tapers so it clears the shock spring perch
+  sketch arm_plan on xy(67 mm) {
+    outline = polygon([[35 mm, -8.5 mm], [35 mm, 8.5 mm], [97 mm, 4 mm], [97 mm, -4 mm]], corner: 2 mm)
+    window = polygon([[45 mm, -5 mm], [45 mm, 5 mm], [75 mm, 2 mm], [75 mm, -2 mm]], corner: 1.5 mm)
+    plate = outline - window
+  }
+  arm = extrude(arm_plan, 6 mm)
+
+  sketch boss_plan on xy(66 mm) {
+    boss = circle(d: 10 mm, center: [96 mm, 0])
+  }
+  boss = extrude(boss_plan, 8 mm)
+
+  frame pin_axis = place(origin: [35 mm, 25 mm, 70 mm], z: [0, 1, 0])
+  pivot_hole = hole(pin_axis, at: [0, 0], d: 3.2 mm)
+  kingpin_hole = hole(boss.end, at: [96 mm, 0], d: 3.2 mm)
+
+  frame print_bed = place(arm.start, at: [60 mm, 0])
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
