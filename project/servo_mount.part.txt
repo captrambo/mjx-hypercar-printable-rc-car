@@ -5,19 +5,20 @@ part "Servo mount" {
   made by print(walls: 4, infill: 50)
   or made by print, material "PETG"
 
+  // why: moved 3 mm right so the shaft tunnel has room round the centre shaft
   // Two posts lift the servo so the tie rods clear the gearbox
   sketch post_plan on xy(21 mm) {
-    posts = rect(5 mm, 16 mm, center: [7.5 mm, -94 mm], corner: 1.5 mm) + rect(5 mm, 16 mm, center: [52.5 mm, -94 mm], corner: 1.5 mm)
+    posts = rect(5 mm, 16 mm, center: [10.5 mm, -94 mm], corner: 1.5 mm) + rect(5 mm, 16 mm, center: [55.5 mm, -94 mm], corner: 1.5 mm)
   }
   posts = extrude(post_plan, 43 mm)
   // Low cross tie keeps the posts square, under the servo
   sketch tie_plan on xy(21 mm) {
-    tie = rect(50 mm, 12 mm, center: [30 mm, -84 mm], corner: 1.5 mm)
+    tie = rect(50 mm, 12 mm, center: [33 mm, -84 mm], corner: 1.5 mm)
   }
   tie = extrude(tie_plan, 15 mm)
-  ear_taps = hole(posts.end, at: [[7.5 mm, -98 mm], [7.5 mm, -90 mm], [52.5 mm, -98 mm], [52.5 mm, -90 mm]], thread: "M3", depth: 8 mm)
-  base_taps = hole(posts.start, at: [[7.5 mm, -94 mm, 21 mm], [52.5 mm, -94 mm, 21 mm]], thread: "M3", depth: 8 mm)
+  ear_taps = hole(posts.end, at: [[10.5 mm, -98 mm], [10.5 mm, -90 mm], [55.5 mm, -98 mm], [55.5 mm, -90 mm]], thread: "M3", depth: 8 mm)
+  base_taps = hole(posts.start, at: [[10.5 mm, -94 mm, 21 mm], [55.5 mm, -94 mm, 21 mm]], thread: "M3", depth: 8 mm)
 
-  frame print_bed = place(posts.start, at: [30 mm, 84 mm])
+  frame print_bed = place(posts.start, at: [33 mm, 84 mm])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

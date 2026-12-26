@@ -8,26 +8,26 @@ part "Steering servo (MJX)" {
 
   // rough: standard servo 40 x 20 x 38 mm, mounted upright with its shaft at the front
   sketch body_plan on xy(38 mm) {
-    body = rect(40 mm, 20 mm, center: [30 mm, -94 mm], corner: 1 mm)
+    body = rect(40 mm, 20 mm, center: [33 mm, -94 mm], corner: 1 mm)
   }
   body = extrude(body_plan, 38 mm)
   sketch ear_plan on xy(64 mm) {
-    ears = rect(50 mm, 18 mm, center: [30 mm, -94 mm])
+    ears = rect(50 mm, 18 mm, center: [33 mm, -94 mm])
   }
   ears = extrude(ear_plan, 2.5 mm)
-  ear_holes = hole(ears.end, at: [[7.5 mm, -98 mm], [7.5 mm, -90 mm], [52.5 mm, -98 mm], [52.5 mm, -90 mm]], d: 3 mm)
+  ear_holes = hole(ears.end, at: [[10.5 mm, -98 mm], [10.5 mm, -90 mm], [55.5 mm, -98 mm], [55.5 mm, -90 mm]], d: 3 mm)
   sketch spline_plan on body.end {
-    output = circle(d: 6 mm, center: [40 mm, -94 mm])
+    output = circle(d: 6 mm, center: [43 mm, -94 mm])
   }
   output = extrude(spline_plan, 1 mm)
 
   // Servo horn reaches forward to both tie rods
   sketch horn_plan on xy(77 mm) {
-    horn = slot(from: [40 mm, -94 mm], to: [40 mm, -111 mm], width: 7 mm, end_width: 5 mm)
+    horn = slot(from: [43 mm, -94 mm], to: [43 mm, -111 mm], width: 7 mm, end_width: 5 mm)
   }
   horn = extrude(horn_plan, 2 mm)
   sketch stud_plan on horn.end {
-    stud = circle(d: 4 mm, center: [40 mm, -111 mm])
+    stud = circle(d: 4 mm, center: [43 mm, -111 mm])
   }
   stud = extrude(stud_plan, 10 mm)
   color horn "#d0d3d6"

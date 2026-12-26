@@ -6,7 +6,7 @@ part "Centre shaft cover, rear" {
   or made by print, material "PETG"
 
   // why: covers the shaft between the spur cover and the rear gearbox
-  param gap = 1 mm in 0.8..3 mm "Clearance round the shaft"
+  param gap = 2.5 mm in 0.8..3 mm "Clearance round the shaft"
   param wall_t = 2 mm in 1.6..3 mm "Wall thickness"
   let shaft_z = 50 mm
   let inner = 2.5 mm + gap
@@ -22,7 +22,7 @@ part "Centre shaft cover, rear" {
     feet = rect(6 mm, 8 mm, center: [inner + wall_t + 2.5 mm, 92 mm], corner: 1 mm) + rect(6 mm, 8 mm, center: [-inner - wall_t - 2.5 mm, 92 mm], corner: 1 mm)
   }
   feet = extrude(feet_plan, 3 mm)
-  feet_screws = hole(feet.end, at: [[8.25 mm, 92 mm], [-8.25 mm, 92 mm]], d: 3.2 mm)
+  feet_screws = hole(feet.end, at: [[9.25 mm, 92 mm], [-9.25 mm, 92 mm]], d: 3.2 mm)
 
   frame print_bed = place(origin: [inner + wall_t, 92 mm, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
