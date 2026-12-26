@@ -3,15 +3,15 @@ part "Rear toe link" {
   material "1018 steel"
   color "#c9cdd2"
   bought
-  designation "M3 turnbuckle with ball ends, 53 mm centres"
+  designation "M3 turnbuckle with ball ends, 43 mm centres"
 
-  rod = tube(along: [[34 mm, 12 mm, 82.5 mm], [86 mm, 22 mm, 82.5 mm]], d: 3 mm)
+  rod = tube(along: [[34 mm, 12 mm, 82.5 mm], [76 mm, 22 mm, 82.5 mm]], d: 3 mm)
   sketch ends_plan on xy(80 mm) {
-    ends = circle(d: 7 mm, center: [34 mm, 12 mm]) + circle(d: 7 mm, center: [86 mm, 22 mm])
+    ends = circle(d: 7 mm, center: [34 mm, 12 mm]) + circle(d: 7 mm, center: [76 mm, 22 mm])
   }
   ends = extrude(ends_plan, 5 mm)
   sketch hole_plan on ends.end {
-    pins = circle(d: 4.2 mm, center: [34 mm, 12 mm]) + circle(d: 3.2 mm, center: [86 mm, 22 mm])
+    pins = circle(d: 4.2 mm, center: [34 mm, 12 mm]) + circle(d: 3.2 mm, center: [76 mm, 22 mm])
   }
   pin_holes = cut(hole_plan)
   color ends "#26292d"

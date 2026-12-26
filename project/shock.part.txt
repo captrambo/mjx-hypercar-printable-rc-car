@@ -3,18 +3,27 @@ part "Shock absorber (MJX)" {
   material "6061-T6"
   color "#2f6fd6"
   bought
-  designation "MJX Hyper Go 1/12 oil shock, about 68 mm eye to eye"
-  mass 22 g
+  designation "MJX Hyper Go 1/12 oil shock (MX-P12510 front, MX-P12500 rear), about 75 mm eye to eye"
+  mass 24 g
 
-  // rough: donor shock, eye-to-eye about 68 mm; measure the real one
-  lower_eye = tube(along: [[80 mm, -12 mm, 41 mm], [80 mm, -20 mm, 41 mm]], d: 8 mm)
-  upper_eye = tube(along: [[60 mm, -12 mm, 106 mm], [60 mm, -20 mm, 106 mm]], d: 8 mm)
-  shaft = tube(along: [[79.12 mm, -16.0 mm, 43.87 mm], [70.59 mm, -16.0 mm, 71.58 mm]], d: 4 mm)
-  body = tube(along: [[71.77 mm, -16.0 mm, 67.76 mm], [62.35 mm, -16.0 mm, 98.35 mm]], d: 14 mm)
-  cap = tube(along: [[62.65 mm, -16.0 mm, 97.39 mm], [60.59 mm, -16.0 mm, 104.08 mm]], d: 7 mm)
-  lower_perch = tube(along: [[77.35 mm, -16.0 mm, 49.6 mm], [76.47 mm, -16.0 mm, 52.47 mm]], d: 19 mm)
-  upper_perch = tube(along: [[71.77 mm, -16.0 mm, 67.76 mm], [70.88 mm, -16.0 mm, 70.63 mm]], d: 19 mm)
-  spring = tube(along: helix(d: 17 mm, pitch: 3 mm, turns: 5.6, about: place(origin: [76.62 mm, -16.0 mm, 51.99 mm], z: [-0.2941, 0, 0.9558], x: [0, 1, 0])), d: 1.4 mm)
+  // rough: the 12212's shock length isn't published (the 1/14 Hyper Go's is 70.5 mm eye to eye); 75 mm is assumed, and the tower and arm have holes for 70 to 85 mm
+  param lx = 71 mm "Lower eye, x"
+  param lz = 41 mm "Lower eye, z"
+  param ux = 56 mm "Upper eye, x"
+  param uz = 114.5 mm "Upper eye, z"
+  let len = sqrt((ux - lx) * (ux - lx) + (uz - lz) * (uz - lz))
+  let dx = (ux - lx) / len
+  let dz = (uz - lz) / len
+  let sy = -16 mm
+
+  lower_eye = tube(along: [[lx, -12 mm, lz], [lx, -20 mm, lz]], d: 8 mm)
+  upper_eye = tube(along: [[ux, -12 mm, uz], [ux, -20 mm, uz]], d: 8 mm)
+  shaft = tube(along: [[lx + dx * 3 mm, sy, lz + dz * 3 mm], [lx + dx * (len - 38 mm), sy, lz + dz * (len - 38 mm)]], d: 4 mm)
+  body = tube(along: [[lx + dx * (len - 40 mm), sy, lz + dz * (len - 40 mm)], [lx + dx * (len - 8 mm), sy, lz + dz * (len - 8 mm)]], d: 14 mm)
+  cap = tube(along: [[lx + dx * (len - 9 mm), sy, lz + dz * (len - 9 mm)], [lx + dx * (len - 2 mm), sy, lz + dz * (len - 2 mm)]], d: 7 mm)
+  lower_perch = tube(along: [[lx + dx * 9 mm, sy, lz + dz * 9 mm], [lx + dx * 12 mm, sy, lz + dz * 12 mm]], d: 19 mm)
+  upper_perch = tube(along: [[lx + dx * (len - 40 mm), sy, lz + dz * (len - 40 mm)], [lx + dx * (len - 37 mm), sy, lz + dz * (len - 37 mm)]], d: 19 mm)
+  spring = tube(along: helix(d: 17 mm, pitch: 3 mm, turns: (len - 53 mm) / 3 mm, about: place(origin: [lx + dx * 12.5 mm, sy, lz + dz * 12.5 mm], z: [dx / 1 mm, 0, dz / 1 mm], x: [0, 1, 0])), d: 1.4 mm)
   color spring "#c9cdd2"
   color shaft "#c9cdd2"
 

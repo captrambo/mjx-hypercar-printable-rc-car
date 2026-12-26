@@ -6,7 +6,8 @@ part "Shock tower" {
   or made by print, material "PETG"
 
   param plate_t = 5 mm in 4..8 mm "Tower thickness"
-  param top_z = 114 mm "Tower top height"
+  param top_z = 114 mm "Tower top height, middle"
+  param ear_z = 128 mm "Shock ear top height"
 
   // Foot closes the gearbox top and bolts to it
   sketch foot_plan on xy(72 mm) {
@@ -17,18 +18,16 @@ part "Shock tower" {
 
   // Tower plate carries the upper shock mounts
   sketch plate_plan on xz(24 mm) {
-    outline = polygon([[-46 mm, 72 mm], [46 mm, 72 mm], [68 mm, 98 mm], [68 mm, top_z], [-68 mm, top_z], [-68 mm, 98 mm]], corner: 5 mm)
+    // why: taller outer ears carry three shock holes for 70, 75 and 85 mm shocks; the middle stays low for the rear FPV pod
+    outline = polygon([[-46 mm, 72 mm], [46 mm, 72 mm], [76 mm, 101 mm], [76 mm, 118 mm], [66 mm, ear_z], [41 mm, ear_z], [38 mm, top_z], [-38 mm, top_z], [-41 mm, ear_z], [-66 mm, ear_z], [-76 mm, 118 mm], [-76 mm, 101 mm]], corner: 3 mm)
     windows = polygon([[-30 mm, 80 mm], [-12 mm, 80 mm], [-12 mm, 104 mm], [-44 mm, 104 mm]], corner: 3 mm) + polygon([[30 mm, 80 mm], [12 mm, 80 mm], [12 mm, 104 mm], [44 mm, 104 mm]], corner: 3 mm)
     plate = outline - windows
   }
   plate = extrude(plate_plan, plate_t)
 
-  // Stand-offs space the shock eyes off the plate
-  sketch boss_plan on plate.start {
-    bosses = repeat(circle(d: 9 mm), at: [[-60 mm, 106 mm], [60 mm, 106 mm]])
-  }
-  bosses = extrude(boss_plan, 4 mm)
-  shock_holes = hole(plate.end, at: [[-60 mm, 106 mm], [60 mm, 106 mm]], d: 3.2 mm)
+  // why: no stand-off bosses, so the shock can slide in past the spare holes; a 4 mm spacer goes between eye and tower
+  // rough: MJX 12212 shock length isn't published; outer holes suit about 70 mm, middle 75 mm (used here), inner 85 mm eye to eye
+  shock_holes = hole(plate.end, at: mirrored([[70 mm, 111 mm], [56 mm, 114.5 mm], [46 mm, 122 mm]], across: y), d: 3.2 mm)
 
   // Brace screw, and two holes that the rear FPV pod's lip screws into (tap M3)
   brace_hole = hole(plate.end, at: [0, 86 mm], d: 3.2 mm)

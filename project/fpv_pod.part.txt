@@ -13,71 +13,74 @@ part "Rear FPV pod" {
 
   // Deck sits on the rear shock tower and reaches forward over the top brace
   sketch deck_plan on xy(deck_z) {
-    deck = rect(60 mm, 72 mm, center: [0, 134 mm], corner: 5 mm)
+    deck = rect(70 mm, 72 mm, center: [0, 109 mm], corner: 5 mm)
   }
   deck = extrude(deck_plan, deck_t)
 
   // Lip hangs down the back of the rear tower and bolts into its two top holes
   sketch lip_plan on xy(deck_z - 14 mm) {
-    lip = rect(44 mm, 6 mm, center: [0, 167 mm], corner: 1 mm)
+    lip = rect(44 mm, 6 mm, center: [0, 142 mm], corner: 1 mm)
   }
   lip = extrude(lip_plan, 14 mm)
-  frame lip_screws = place(origin: [0, 175 mm, deck_z - 4 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame lip_screws = place(origin: [0, 150 mm, deck_z - 4 mm], z: [0, 1, 0], x: [1, 0, 0])
   tower_screws = hole(lip_screws, at: [[-14 mm, 0], [14 mm, 0]], d: 3.4 mm, depth: 12 mm)
 
   // Front leg stands on the top brace between two of its windows
   sketch leg_plan on xy(96 mm) {
-    leg = rect(20 mm, 10 mm, center: [0, 122.5 mm], corner: 2 mm)
+    leg = rect(20 mm, 10 mm, center: [0, 97.5 mm], corner: 2 mm)
   }
   leg = extrude(leg_plan, deck_z - 96 mm)
-  brace_screw = hole(deck.end, at: [0, 122.5 mm], d: 3.4 mm)
+  brace_screw = hole(deck.end, at: [0, 97.5 mm], d: 3.4 mm)
 
   // VTX stand-offs: 30.5 mm square M2 pattern, with an air gap under the heatsink
   sketch standoff_plan on deck.end {
-    posts = repeat(circle(d: 6 mm), at: grid(center: [0, 120 mm], count: [2, 2], step: [30.5 mm, 30.5 mm]))
+    posts = repeat(circle(d: 6 mm), at: grid(center: [0, 95 mm], count: [2, 2], step: [30.5 mm, 30.5 mm]))
   }
   standoffs = extrude(standoff_plan, 5 mm)
-  vtx_taps = hole(standoffs.end, at: grid(center: [0, 120 mm], count: [2, 2], step: [30.5 mm, 30.5 mm]), thread: "M2", depth: 8 mm)
+  vtx_taps = hole(standoffs.end, at: grid(center: [0, 95 mm], count: [2, 2], step: [30.5 mm, 30.5 mm]), thread: "M2", depth: 8 mm)
   // Vents under the VTX, clear of the leg
   sketch vent_plan on deck.end {
-    vents = rect(18 mm, 10 mm, center: [0, 109 mm], corner: 2 mm) + rect(18 mm, 7 mm, center: [0, 133 mm], corner: 2 mm)
+    vents = rect(18 mm, 10 mm, center: [0, 84 mm], corner: 2 mm) + rect(18 mm, 7 mm, center: [0, 108 mm], corner: 2 mm)
   }
   vents = cut(vent_plan)
 
   // Gimbal pedestal lifts the camera clear of the VTX, looking forward over the car
   sketch column_plan on deck.end {
-    column = rect(32 mm, 26 mm, center: [0, 154 mm], corner: 3 mm)
+    column = rect(32 mm, 26 mm, center: [0, 129 mm], corner: 3 mm)
   }
   column = extrude(column_plan, gimbal_lift)
   sketch top_plan on column.end {
-    plate = rect(36 mm, 36 mm, center: [0, 154 mm], corner: 4 mm)
+    plate = rect(48 mm, 48 mm, center: [0, 129 mm], corner: 4 mm)
   }
   top = extrude(top_plan, 3 mm)
   // Hollow core carries the gimbal cable down to the deck
   sketch core_plan on top.end {
-    core = rect(22 mm, 16 mm, center: [0, 154 mm], corner: 2 mm)
+    core = rect(22 mm, 16 mm, center: [0, 129 mm], corner: 2 mm)
   }
   core = cut(core_plan, depth: gimbal_lift + 3 mm)
-  sketch exit_plan on xz(-141 mm) {
+  sketch exit_plan on xz(-116 mm) {
     exit = rect(12 mm, 10 mm, center: [0, deck_z + deck_t + 6 mm], corner: 2 mm)
   }
   cable_exit = cut(exit_plan, depth: 6 mm)
-  // rough: GM3 base hole pattern assumed 20 x 20 mm, M2; check the gimbal's manual
-  gimbal_holes = hole(top.end, at: grid(center: [0, 154 mm], count: [2, 2], step: [20 mm, 20 mm]), d: 2.2 mm, depth: 3 mm)
+  // rough: the GM3's base hole pattern isn't published; diagonal slots take any square M2 pattern from 20 to 41 mm
+  sketch gimbal_slot_plan on top.end {
+    slots = repeat(slot(from: [10 mm, 10 mm], to: [20.5 mm, 20.5 mm], width: 2.2 mm), at: [[0, 129 mm]]) + repeat(slot(from: [-10 mm, 10 mm], to: [-20.5 mm, 20.5 mm], width: 2.2 mm), at: [[0, 129 mm]]) + repeat(slot(from: [10 mm, -10 mm], to: [20.5 mm, -20.5 mm], width: 2.2 mm), at: [[0, 129 mm]]) + repeat(slot(from: [-10 mm, -10 mm], to: [-20.5 mm, -20.5 mm], width: 2.2 mm), at: [[0, 129 mm]])
+  }
+  gimbal_slots = cut(gimbal_slot_plan, depth: 3 mm)
 
   // Antenna holder: SMA bulkhead tube leaning back, behind the camera's view
-  let ant_base = [24 mm, 159 mm, deck_z + 3 mm]
-  let ant_top = [24 mm, 159 mm + 30 mm * sin(antenna_lean), deck_z + 3 mm + 30 mm * cos(antenna_lean)]
+  let ant_base = [31 mm, 134 mm, deck_z + 3 mm]
+  let ant_top = [31 mm, 134 mm + 30 mm * sin(antenna_lean), deck_z + 3 mm + 30 mm * cos(antenna_lean)]
   antenna_tube = tube(along: [ant_base, ant_top], d: 11 mm)
   // Bore takes a 1/4-36 SMA bulkhead; the pigtail comes up from under the deck
-  antenna_bore = cut(along: [[24 mm, 159 mm - 5.5 mm * sin(antenna_lean), deck_z + 3 mm - 5.5 mm * cos(antenna_lean)], [24 mm, 159 mm + 31 mm * sin(antenna_lean), deck_z + 3 mm + 31 mm * cos(antenna_lean)]], d: 6.6 mm)
+  antenna_bore = cut(along: [[31 mm, 134 mm - 5.5 mm * sin(antenna_lean), deck_z + 3 mm - 5.5 mm * cos(antenna_lean)], [31 mm, 134 mm + 31 mm * sin(antenna_lean), deck_z + 3 mm + 31 mm * cos(antenna_lean)]], d: 6.6 mm)
 
   // Cable-tie slots for the gimbal and power leads
   sketch tie_plan on deck.end {
-    ties = repeat(rect(3 mm, 6 mm, corner: 1 mm), at: [[-25 mm, 112 mm], [25 mm, 112 mm], [-25 mm, 145 mm]])
+    ties = repeat(rect(3 mm, 6 mm, corner: 1 mm), at: [[-25 mm, 87 mm], [25 mm, 87 mm], [-28 mm, 120 mm]])
   }
   tie_slots = cut(tie_plan)
 
-  frame print_bed = place(origin: [30 mm, 134 mm, deck_z + 2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [35 mm, 109 mm, deck_z + 2 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

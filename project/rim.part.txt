@@ -4,24 +4,25 @@ part "Wheel rim (MJX)" {
   color "#2b2e33"
   bought
   designation "MJX Hyper Go 1/12 wheel rim, 12 mm hex"
+  // why: 12 mm wheel hex is from MJX Hyper Go 12212 listings
 
   // rough: donor rim, about 70 mm across and 44 mm wide; measure the real one
   sketch rim_section on xz {
-    barrel = polygon([[106 mm, 81.5 mm], [150 mm, 81.5 mm], [150 mm, 88.5 mm], [147.5 mm, 88.5 mm], [147.5 mm, 85.5 mm], [108.5 mm, 85.5 mm], [108.5 mm, 88.5 mm], [106 mm, 88.5 mm]])
-    hub = rect(6 mm, 25 mm, center: [123 mm, 69.5 mm])
+    barrel = polygon([[96 mm, 81.5 mm], [140 mm, 81.5 mm], [140 mm, 88.5 mm], [137.5 mm, 88.5 mm], [137.5 mm, 85.5 mm], [98.5 mm, 85.5 mm], [98.5 mm, 88.5 mm], [96 mm, 88.5 mm]])
+    hub = rect(6 mm, 25 mm, center: [113 mm, 69.5 mm])
     section = barrel + hub
   }
   rim = revolve(rim_section, axis: x, at: 52.5 mm)
 
   // Spoke windows
-  sketch spoke_plan on yz(127 mm) {
+  sketch spoke_plan on yz(117 mm) {
     windows = repeat(circle(d: 11 mm), at: ring(center: [0, 52.5 mm], d: 44 mm, count: 6))
   }
   spokes = cut(spoke_plan, depth: 10 mm)
-  sketch hex_plan on yz(127 mm) {
+  sketch hex_plan on yz(117 mm) {
     hex = move(ngon(6, across: 12 mm), by: [0, 52.5 mm])
   }
   hex_seat = cut(hex_plan, depth: 10 mm)
 
-  frame axle = place(origin: [128 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle = place(origin: [118 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
 }

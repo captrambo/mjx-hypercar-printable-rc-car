@@ -5,10 +5,10 @@ part "Centre driveshaft and spur (MJX)" {
   bought
   designation "MJX Hyper Go 1/12 centre shaft with 66T spur"
 
-  // rough: centre shaft runs gearbox to gearbox along the car's centre line
-  shaft = tube(along: [[0, -106 mm, 50 mm], [0, 111 mm, 50 mm]], d: 5 mm)
+  // rough: centre shaft runs gearbox to gearbox, sized for the 240 mm wheelbase along the car's centre line
+  shaft = tube(along: [[0, -106 mm, 50 mm], [0, 86 mm, 50 mm]], d: 5 mm)
   front_yoke = tube(along: [[0, -106 mm, 50 mm], [0, -99 mm, 50 mm]], d: 10 mm)
-  rear_yoke = tube(along: [[0, 104 mm, 50 mm], [0, 111 mm, 50 mm]], d: 10 mm)
+  rear_yoke = tube(along: [[0, 80.5 mm, 50 mm], [0, 86 mm, 50 mm]], d: 10 mm)
   sketch spur_plan on xz(-70 mm) {
     spur = move(gear(66, module: 0.8 mm), by: [0, 50 mm]) - circle(d: 5 mm, center: [0, 50 mm])
   }

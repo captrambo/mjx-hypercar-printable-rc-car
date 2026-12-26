@@ -7,11 +7,11 @@ part "CVD stub axle (MJX)" {
 
   // why: the joint ball sits on the kingpin axis, so the stub turns with the knuckle
   sketch ball_section on xz {
-    ball = circle(d: 11 mm, center: [96 mm, 52.5 mm]) & rect(12 mm, 6 mm, center: [96 mm, 55.5 mm])
+    ball = circle(d: 11 mm, center: [86 mm, 52.5 mm]) & rect(12 mm, 6 mm, center: [86 mm, 55.5 mm])
   }
   ball = revolve(ball_section, axis: x, at: 52.5 mm)
-  stub = tube(along: [[100 mm, 0, 52.5 mm], [127 mm, 0, 52.5 mm]], d: 5 mm)
-  hex = tube(along: [[119 mm, 0, 52.5 mm], [126 mm, 0, 52.5 mm]], d: 11 mm)
+  stub = tube(along: [[90 mm, 0, 52.5 mm], [117 mm, 0, 52.5 mm]], d: 5 mm)
+  hex = tube(along: [[109 mm, 0, 52.5 mm], [116 mm, 0, 52.5 mm]], d: 12 mm)
 
-  frame spindle_axis = place(origin: [128 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame spindle_axis = place(origin: [118 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
 }

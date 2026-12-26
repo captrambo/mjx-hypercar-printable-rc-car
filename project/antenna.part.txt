@@ -7,7 +7,7 @@ part "VTX antenna" {
   mass 10 g
 
   // rough: SMA antenna about 80 mm long, in the pod's tube, leaning back 25 degrees
-  antenna = tube(along: [[24 mm, 159 mm + 30 mm * sin(25 deg), 117 mm + 30 mm * cos(25 deg)], [24 mm, 159 mm + 110 mm * sin(25 deg), 117 mm + 110 mm * cos(25 deg)]], d: 9 mm)
+  antenna = tube(along: [[31 mm, 134 mm + 30 mm * sin(25 deg), 117 mm + 30 mm * cos(25 deg)], [31 mm, 134 mm + 110 mm * sin(25 deg), 117 mm + 110 mm * cos(25 deg)]], d: 9 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

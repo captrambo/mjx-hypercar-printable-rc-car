@@ -1,9 +1,10 @@
 partdown 3
 assembly "MJX-based 1/12 FPV RC car" {
-  // Corner frames: front axle at y -130, rear axle at y +135 (turned round so both shock towers face outward)
+  // why: the MJX Hyper Go 12212 has a 240 mm wheelbase (from listings), so its centre driveshaft fits
+  // Corner frames: front axle at y -130, rear axle at y +110 (turned round so both shock towers face outward)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame front_axle = place(origin: [0, -130 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame rear_axle = place(origin: [0, 135 mm, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame rear_axle = place(origin: [0, 110 mm, 0], z: [0, 0, 1], x: [0, -1, 0])
 
   // Printed chassis
   use tub_rear = part("tub.part", half: 0)
@@ -24,8 +25,6 @@ assembly "MJX-based 1/12 FPV RC car" {
   joint fpv_pod_fix = fixed(home, fpv_pod.home, same_way: true)
   use shaft_cover = part("shaft_cover.part")
   joint shaft_cover_fix = fixed(home, shaft_cover.home, same_way: true)
-  use shaft_cover_rear = part("shaft_cover_rear.part")
-  joint shaft_cover_rear_fix = fixed(home, shaft_cover_rear.home, same_way: true)
   use bumper = part("bumper.part")
   joint bumper_fix = fixed(home, bumper.home, same_way: true)
   use gearbox_front = part("gearbox.part")
@@ -130,13 +129,13 @@ assembly "MJX-based 1/12 FPV RC car" {
   joint vtx_fix = fixed(home, vtx.home, same_way: true)
   use antenna = part("antenna.part")
   joint antenna_fix = fixed(home, antenna.home, same_way: true)
-  // The gimbal sits on the rear pod's pedestal: its file is drawn at the old front spot, so it moves back 310 mm and up 2 mm
-  frame gimbal_seat = place(origin: [0, 310 mm, 2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // The gimbal sits on the rear pod's pedestal: its file is drawn at the old front spot, so it moves back 285 mm and up 2 mm
+  frame gimbal_seat = place(origin: [0, 285 mm, 2 mm], z: [0, 0, 1], x: [0, 1, 0])
   use gm3 = part("gm3.part")
   joint gm3_fix = fixed(gimbal_seat, gm3.home, same_way: true)
-  use tierod_right = part("tierod.part", end_x: 86 mm, rod_z: 82 mm)
+  use tierod_right = part("tierod.part", end_x: 76 mm, rod_z: 82 mm)
   joint tierod_right_fix = fixed(home, tierod_right.home, same_way: true)
-  use tierod_left = part("tierod.part", end_x: -86 mm, rod_z: 87 mm)
+  use tierod_left = part("tierod.part", end_x: -76 mm, rod_z: 87 mm)
   joint tierod_left_fix = fixed(home, tierod_left.home, same_way: true)
 
   check no_collisions(sweep: [])
