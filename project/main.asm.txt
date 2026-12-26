@@ -129,8 +129,8 @@ assembly "MJX-based 1/12 FPV RC car" {
   joint vtx_fix = fixed(home, vtx.home, same_way: true)
   use antenna = part("antenna.part")
   joint antenna_fix = fixed(home, antenna.home, same_way: true)
-  // The gimbal sits on the rear pod's pedestal: its file is drawn at the old front spot, so it moves back 285 mm and up 2 mm
-  frame gimbal_seat = place(origin: [0, 285 mm, 2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // The gimbal sits on the rear pod's pedestal top plate, camera facing forward
+  frame gimbal_seat = place(origin: [0, 129 mm, 139 mm], z: [0, 0, 1], x: [0, 1, 0])
   use gm3 = part("gm3.part")
   joint gm3_fix = fixed(gimbal_seat, gm3.home, same_way: true)
   use tierod_right = part("tierod.part", end_x: 76 mm, rod_z: 82 mm)

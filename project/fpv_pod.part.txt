@@ -49,8 +49,9 @@ part "Rear FPV pod" {
     column = rect(32 mm, 26 mm, center: [0, 129 mm], corner: 3 mm)
   }
   column = extrude(column_plan, gimbal_lift)
+  // Top plate wide enough for the GM3's 41 mm side-to-side holes; its right edge joins the antenna tube
   sketch top_plan on column.end {
-    plate = rect(48 mm, 48 mm, center: [0, 129 mm], corner: 4 mm)
+    plate = rect(53 mm, 44 mm, center: [0, 129 mm], corner: 4 mm)
   }
   top = extrude(top_plan, 3 mm)
   // Hollow core carries the gimbal cable down to the deck
@@ -62,9 +63,9 @@ part "Rear FPV pod" {
     exit = rect(12 mm, 10 mm, center: [0, deck_z + deck_t + 6 mm], corner: 2 mm)
   }
   cable_exit = cut(exit_plan, depth: 6 mm)
-  // rough: the GM3's base hole pattern isn't published; diagonal slots take any square M2 pattern from 20 to 41 mm
+  // rough: GM3 V2-20 holes are 41 mm apart side to side (M2 assumed); the front-to-back spacing isn't published, so long slots
   sketch gimbal_slot_plan on top.end {
-    slots = repeat(slot(from: [10 mm, 10 mm], to: [20.5 mm, 20.5 mm], width: 2.2 mm), at: [[0, 129 mm]]) + repeat(slot(from: [-10 mm, 10 mm], to: [-20.5 mm, 20.5 mm], width: 2.2 mm), at: [[0, 129 mm]]) + repeat(slot(from: [10 mm, -10 mm], to: [20.5 mm, -20.5 mm], width: 2.2 mm), at: [[0, 129 mm]]) + repeat(slot(from: [-10 mm, -10 mm], to: [-20.5 mm, -20.5 mm], width: 2.2 mm), at: [[0, 129 mm]])
+    slots = slot(from: [-20.5 mm, 119 mm], to: [-20.5 mm, 139 mm], width: 2.4 mm) + slot(from: [20.5 mm, 119 mm], to: [20.5 mm, 139 mm], width: 2.4 mm)
   }
   gimbal_slots = cut(gimbal_slot_plan, depth: 3 mm)
 

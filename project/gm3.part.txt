@@ -1,33 +1,48 @@
 partdown 3
-part "Walksnail GM3 gimbal with camera" {
+part "Walksnail GM3 V2-20 gimbal with camera" {
   material "6061-T6"
   color "#2b2e33"
   bought
-  designation "Walksnail GM3 gimbal with Avatar camera"
-  mass 45 g
+  designation "CaddxFPV / Walksnail GM3 V2-20 3-axis gimbal with Avatar camera"
+  mass 48 g
 
-  // rough: stand-in for the GM3 envelope, about 34 mm wide and 45 mm tall; check its real size
-  sketch base_plan on xy(137 mm) {
-    base = rect(30 mm, 30 mm, center: [0, -156 mm], corner: 4 mm)
+  // rough: published size 61.5 mm tall x 47 wide x 46 deep, 48 g; the shape between those sizes is estimated
+  // Base plate: the published 41 mm side-to-side hole spacing; M2 screws assumed
+  sketch base_plan on xy(0) {
+    base = rect(47 mm, 16 mm, center: [0, 0], corner: 3 mm)
   }
-  base = extrude(base_plan, 4 mm)
-  yaw_motor = tube(along: [[0, -156 mm, 141 mm], [0, -156 mm, 151 mm]], d: 26 mm)
-  sketch yoke_plan on xy(151 mm) {
-    yoke = rect(36 mm, 10 mm, center: [0, -156 mm], corner: 2 mm) - rect(28 mm, 12 mm, center: [0, -156 mm])
-    bridge = rect(36 mm, 10 mm, center: [0, -156 mm], corner: 2 mm)
+  base = extrude(base_plan, 3 mm)
+  mount_holes = hole(base.end, at: [[-20.5 mm, 0], [20.5 mm, 0]], d: 2.2 mm)
+
+  // Control board box behind the pan motor
+  sketch board_plan on xy(3 mm) {
+    board = rect(30 mm, 14 mm, center: [0, 16 mm], corner: 2 mm)
   }
-  yoke_base = extrude(yoke_plan, 3 mm)
-  sketch arms_plan on xy(154 mm) {
-    arms = rect(3 mm, 10 mm, center: [-16.5 mm, -156 mm]) + rect(3 mm, 10 mm, center: [16.5 mm, -156 mm])
+  board = extrude(board_plan, 9 mm)
+
+  // Pan motor turns the whole head about the vertical axis
+  pan_motor = tube(along: [[0, 0, 3 mm], [0, 0, 15 mm]], d: 28 mm)
+
+  // Yoke: bridge and two side arms carrying the tilt axis
+  sketch bridge_plan on xy(15 mm) {
+    bridge = rect(47 mm, 12 mm, center: [0, -4 mm], corner: 2 mm)
   }
-  arms = extrude(arms_plan, 22 mm)
-  pitch_axle = tube(along: [[-16 mm, -156 mm, 168 mm], [16 mm, -156 mm, 168 mm]], d: 5 mm)
-  pitch_motor = tube(along: [[17.5 mm, -156 mm, 168 mm], [23.5 mm, -156 mm, 168 mm]], d: 18 mm)
-  sketch cam_plan on xy(158 mm) {
-    camera = rect(19 mm, 19 mm, center: [0, -157 mm], corner: 2 mm)
+  bridge = extrude(bridge_plan, 4 mm)
+  sketch arms_plan on xy(19 mm) {
+    arms = rect(3 mm, 12 mm, center: [-22 mm, -4 mm], corner: 1 mm) + rect(3 mm, 12 mm, center: [22 mm, -4 mm], corner: 1 mm)
+  }
+  arms = extrude(arms_plan, 42.5 mm)
+
+  // Tilt axis about 50 mm above the mounting face, 4 mm ahead of centre (estimated)
+  tilt_motor = tube(along: [[13 mm, -4 mm, 50 mm], [20.5 mm, -4 mm, 50 mm]], d: 20 mm)
+  tilt_axle = tube(along: [[-20.5 mm, -4 mm, 50 mm], [-9.5 mm, -4 mm, 50 mm]], d: 5 mm)
+
+  // Avatar camera, about 19 x 19 mm, 24 mm long with its lens
+  sketch cam_plan on xy(40.5 mm) {
+    camera = rect(19 mm, 16 mm, center: [0, -4 mm], corner: 2 mm)
   }
   camera = extrude(cam_plan, 19 mm)
-  lens = tube(along: [[0, -165 mm, 167.5 mm], [0, -173 mm, 167.5 mm]], d: 14 mm)
+  lens = tube(along: [[0, -12 mm, 50 mm], [0, -20 mm, 50 mm]], d: 14 mm)
   color lens "#111316"
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
